@@ -1,0 +1,192 @@
+body {
+    padding-top: 5px;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4f8;
+}
+.navbar-brand {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        font-family: 'Playfair Display', serif;
+    }
+    .nav-link {
+        font-size: 1.1rem;
+        color: #FFFFFF;
+        letter-spacing: 0.5px;
+        transition: color 0.3s ease;
+    }
+    .navbar a:hover {
+        color: #ffc107;
+    } 
+    .navbar {
+        background: rgba(0, 0, 0, 0.5);
+        transition: background 0.3s ease;
+    }
+
+header {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+/* Reutilizamos tu estilo de service-card para los odontólogos */
+.service-card {
+    background: white;
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 380px;
+    width: 320px;
+    min-width: 320px;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.service-icon {
+    font-size: 4.5rem;
+    color: #00bfff;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.15) rotate(8deg);
+}
+
+.service-card h3 {
+    color: darkblue;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 10px 0;
+    font-family: 'Playfair Display', serif;
+}
+
+.service-card p {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+/* Botón hero reutilizado */
+.btn-hero {
+    background-color: #ffc107;
+    color: #000;
+    padding: 12px 40px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-hero:hover {
+    background-color: #ffb300;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
+    color: #000;
+}
+footer {
+        background: #1a1a1a;
+        color: white;
+        padding-bottom: 30px;
+    }
+    #contenidoFoot {
+        padding-top: 30px;
+        padding-bottom: 20px;
+    }
+    #contenidoFoot p {
+        color: #d0d0d0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    #contenidoFoot h3 {
+        color: #00bfff;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .footer-icon {
+        max-width: 80px;
+        height: auto;
+        filter: brightness(1.2);
+    }
+    .footer-link {
+        color: #00bfff;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    .footer-link:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+    .footer-divider {
+        border-color: rgba(0, 191, 255, 0.3);
+        margin: 20px 0;
+    }
+    #contenidoFoot p:last-child {
+        font-size: 0.85rem;
+        color: #888;
+    }
+
+    /* Responsivo footer */
+    @media (max-width: 768px) {
+        #contenidoFoot h3 {
+            font-size: 1rem;
+            margin-top: 15px;
+        }
+        #contenidoFoot p {
+            font-size: 0.9rem;
+        }
+        .footer-icon {
+            max-width: 60px;
+        }
+    }
+    @media (max-width: 576px) {
+        footer {
+            padding: 20px 0;
+        }
+        #contenidoFoot {
+            padding-top: 20px;
+        }
+        #contenidoFoot h3 {
+            font-size: 0.95rem;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        #contenidoFoot p {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        .footer-icon {
+            max-width: 50px;
+        }
+    }
+
+/* Responsivo tarjetas odontólogos */
+@media (max-width: 768px) {
+    .service-card {
+        width: 280px;
+        min-width: 280px;
+    }
+}
+
+@media (max-width: 576px) {
+    .service-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 340px;
+    }
+    .service-icon {
+        font-size: 3.5rem;
+    }
+}

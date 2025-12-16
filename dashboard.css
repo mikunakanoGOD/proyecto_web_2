@@ -1,0 +1,71 @@
+/* Dashboard specific styles moved from inline attributes in dashboard.html */
+
+/* Space the main content below the fixed navbar */
+.dashboard-main {
+    margin-top: 90px;
+}
+
+/* Chart wrapper fixed height to avoid layout shifts */
+.chart-wrapper {
+    height: 260px;
+}
+
+/* Ensure the canvas behaves responsively within its container */
+#chartPatients {
+    display: block;
+    max-width: 100%;
+}
+
+/* Small nicety for the manage users table buttons */
+.btn-delete-user {
+    min-width: 90px;
+}
+
+/* Sidebar styles */
+.sidebar {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid rgba(0,0,0,0.05);
+    color: #000 !important;
+}
+
+.sidebar h6 {
+    color: #000 !important;
+}
+
+.sidebar .nav-link {
+    color: #000 !important;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(13,110,253,0.06);
+    color: #000 !important;
+}
+
+.sticky-sidebar {
+    position: sticky;
+    top: 110px;
+}
+
+/* Small screen: make a compact sidebar toggler visible */
+.sidebar-toggler {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar-toggler { display: inline-block; }
+    aside.col-lg-2 { display: none !important; }
+    .offcanvas-body .nav-link {
+        color: #000 !important;
+    }
+    .offcanvas-body .nav-link:hover {
+        color: #000 !important;
+    }
+    .offcanvas-title {
+        color: #000 !important;
+    }
+}
+
+body { background: #f8f9fa; padding-top: 100px; }
+        .card { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }

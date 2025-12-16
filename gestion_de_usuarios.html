@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+    <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gestión de Usuarios - CUSPIDE</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="shortcut icon" href="Imagenes/icono1.ico">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="dashboard.css">
+    </head>
+    <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
+        <div class="container">
+        <a class="navbar-brand" href="index.html">Cuspide</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="clientes.html">Clientes</a></li>
+            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+            </ul>
+        </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid dashboard-main">
+        <div class="container">
+        <div class="d-flex align-items-center justify-content-between my-4">
+            <div>
+            <h2 class="mb-0">Gestión de Usuarios</h2>
+            <p class="small text-muted mb-0">Lista de cuentas que pueden acceder al dashboard. Aquí puedes crear, editar o eliminar usuarios.</p>
+            </div>
+            <div>
+            <button class="btn btn-primary" id="btnNewUser" data-bs-toggle="modal" data-bs-target="#userModal"><i class="fas fa-user-plus me-2"></i>Nuevo usuario</button>
+            </div>
+        </div>
+
+        <div id="usersAlert" class="alert alert-info d-none" role="alert"></div>
+
+        <div class="card p-3">
+            <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Contraseña</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+                </thead>
+                <tbody id="usersTbody">
+                <!-- dinámico -->
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <!-- User modal (create / edit) -->
+    <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title" id="userModalLabel">Nuevo usuario</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="userForm">
+            <div class="modal-body">
+                <input type="hidden" id="editUserId">
+                <div class="mb-3">
+                <label for="userName" class="form-label">Nombre de usuario</label>
+                <input type="text" class="form-control" id="userName" required>
+                </div>
+                <div class="mb-3">
+                <label for="userPass" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="userPass" placeholder="Dejar vacío no cambiará la contraseña al editar">
+                </div>
+                <div id="userFormAlert" class="alert alert-danger d-none" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+            </form>
+        </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="gestion_de_usuarios.js"></script>
+    </body>
+</html>

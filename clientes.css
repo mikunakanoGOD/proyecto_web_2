@@ -1,0 +1,121 @@
+body {
+            background: #ffffff;
+            padding: 40px 0;
+            font-family: "Poppins", sans-serif;
+                    padding-top: 5px; /* Ajusta según la altura de tu navbar */
+      }
+      .navbar-brand {
+        font-size: 1.8rem;        /* tamaño grande */
+        font-weight: 600;         /* semi-negrita */
+        color: #FFFFFF;
+      }
+      .nav-link {
+        font-size: 1.1rem;        /* un poco más grande que el normal */
+        color: #FFFFFF;
+        letter-spacing: 0.5px;    /* espacio entre letras */
+      }
+      .navbar a:hover {
+        color: #0B0B80;
+      } 
+      .navbar {
+        background: rgba(0, 0, 0, 0.4); /* Fondo semitransparente */
+      }
+
+      .hero-texto {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: black;
+        z-index: 2;
+      }
+      .hero-texto h1 {
+        font-size: 4rem;
+        font-weight: 600;
+      }
+      .hero-texto p {
+        font-size: 1.5rem;
+      }
+
+        .section-box {
+            background: #f5f7fa;
+            border: 1px solid #d2d7dd;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .title-section {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #002855;
+            border-left: 6px solid #0056b3;
+            padding-left: 12px;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            border: 1px solid #b6bcc4;
+        }
+
+        .form-control:focus {
+            border-color: #0056b3;
+            box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25);
+        }
+
+        .btn-corp {
+            background: #0056b3;
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            padding: 14px 20px;
+            transition: 0.3s;
+        }
+
+        .btn-corp:hover {
+            background: #003f86;
+            transform: scale(1.05);
+        }
+
+        .confirm-card {
+            padding: 20px;
+            border-radius: 14px;
+            margin-top: 20px;
+            background: #e9f2ff;
+            border-left: 5px solid #0056b3;
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.15);
+            display: none;
+        }
+
+        .confirm-title {
+            font-weight: 700;
+            color: #003f86;
+            font-size: 1.15rem;
+        }
+        footer {
+        background: black;
+        }
+        #imgFoot {
+        width: 5px;
+        }
+        #contenidoFoot {
+        padding-top: 20px;
+        }
+        #contenidoFoot p{
+        color: white;
+        }
+        #contenidoFoot h3{
+        color: blue;
+        font-size: 1rem;
+        text-align: center;
+        }

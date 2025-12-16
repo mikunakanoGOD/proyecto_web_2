@@ -1,0 +1,99 @@
+body {
+      /*background: #f0f2f5;*/
+      font-family: Arial, sans-serif;
+              padding-top: 5px; /* Ajusta según la altura de tu navbar */
+      }
+      .navbar-brand {
+        font-size: 1.8rem;        /* tamaño grande */
+        font-weight: 600;         /* semi-negrita */
+        color: #6c6c6c;
+      }
+      .nav-link {
+        font-size: 1.1rem;        /* un poco más grande que el normal */
+        color: #6c6c6c;
+        letter-spacing: 0.5px;    /* espacio entre letras */
+      }
+      .navbar a:hover {
+        color: #0000ef;
+      } 
+      .navbar {
+        background: rgba(0, 0, 0, 0.4); /* Fondo semitransparente */
+      }
+
+      .hero-texto {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: black;
+        z-index: 2;
+      }
+      .hero-texto h1 {
+        font-size: 4rem;
+        font-weight: 600;
+      }
+      .hero-texto p {
+        font-size: 1.5rem;
+      }
+    
+
+    .card {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      transform: translateY(10px);
+      opacity: 0;
+      animation: slideUp 0.7s ease forwards;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
+    }
+
+    .card img {
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card-title {
+      transition: color 0.3s ease;
+    }
+
+    .card:hover .card-title {
+      color: #0077ff;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .card img { height: 150px; }
+    }
+    footer {
+        background: black;
+      }
+      #imgFoot {
+        width: 5px;
+      }
+      #contenidoFoot {
+        padding-top: 20px;
+      }
+      #contenidoFoot p{
+        color: white;
+      }
+      #contenidoFoot h3{
+        color: blue;
+        font-size: 1rem;
+        text-align: center;
+      }

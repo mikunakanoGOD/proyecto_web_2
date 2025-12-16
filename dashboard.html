@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Dashboard - CUSPIDE</title>
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+        <!-- Site styles -->
+        <link rel="shortcut icon" href="Imagenes/icono1.ico">
+        <link rel="stylesheet" href="index.css">
+        <link rel="stylesheet" href="dashboard.css">
+    </head>
+
+    <body>
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Cuspide</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="clientes.html">Clientes</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="compras.html">Compras</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container-fluid dashboard-main">
+            <div class="container">
+                <div class="row">
+                    <!-- Sidebar (visible on lg+) -->
+                    <aside class="col-lg-2 d-none d-lg-block">
+                        <div class="card sidebar p-3 sticky-sidebar">
+                            <h6 class="mb-3">Administración</h6>
+                            <ul class="nav flex-column">
+                                <li class="nav-item"><a class="nav-link" href="gestion_de_usuarios.html" id="navManageUsers"><i class="fas fa-users me-2"></i>Gestión usuarios</a></li>
+                                <li class="nav-item"><a class="nav-link" href="gestion_de_consultas.html" id="navManageConsults"><i class="fas fa-calendar-alt me-2"></i>Gestión consultas</a></li>
+                                <li class="nav-item"><a class="nav-link" href="gestion_de_pacientes.html" id="navManagePatients"><i class="fas fa-user-injured me-2"></i>Gestión pacientes</a></li>
+                                <li class="nav-item"><a class="nav-link" href="gestion_de_odontologos.html" id="navManageDocs"><i class="fas fa-tooth me-2"></i>Gestión odontólogos</a></li>
+                            </ul>
+                        </div>
+                    </aside>
+
+                    <!-- Main column -->
+                    <div class="col-lg-10">
+                        <!-- Header -->
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div>
+                                <h1 class="h3 mb-0">Panel de control</h1>
+                                <p class="text-muted small">Resumen estático de actividad y estadísticas</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-outline-secondary btn-sm me-2 sidebar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas"><i class="fas fa-bars"></i></button>
+                                <button class="btn btn-outline-secondary btn-sm me-2"><i class="fas fa-bell"></i></button>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#newUserModal">Nuevo usuario</button>
+                            </div>
+                        </div>
+
+                        <!-- Stats cards -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-6 col-md-3">
+                                <div class="card p-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3 display-6 text-primary"><i class="fas fa-users"></i></div>
+                                        <div>
+                                            <div class="text-muted small">Pacientes</div>
+                                            <div class="h4 mb-0">1,248</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <div class="card p-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3 display-6 text-success"><i class="fas fa-calendar-check"></i></div>
+                                        <div>
+                                            <div class="text-muted small">Citas hoy</div>
+                                            <div class="h4 mb-0">24</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <div class="card p-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3 display-6 text-warning"><i class="fas fa-tooth"></i></div>
+                                        <div>
+                                            <div class="text-muted small">Procedimientos</div>
+                                            <div class="h4 mb-0">76</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <div class="card p-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-3 display-6 text-danger"><i class="fas fa-file-invoice-dollar"></i></div>
+                                        <div>
+                                            <div class="text-muted small">Ingresos</div>
+                                            <div class="h4 mb-0">$8,430</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main content: charts + activities -->
+                        <div class="row">
+                            <div class="col-lg-8 mb-4">
+                                <div class="card p-3">
+                                    <h5>Pacientes por mes</h5>
+                                    <div class="chart-wrapper">
+                                        <canvas id="chartPatients" width="760" height="260"></canvas>
+                                    </div>
+                                </div>
+
+                                <div class="card p-3 mt-3">
+                                    <h5>Próximas citas</h5>
+                                    <table class="table table-striped mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Hora</th>
+                                                <th>Paciente</th>
+                                                <th>Servicio</th>
+                                                <th>Estado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>09:00</td>
+                                                <td>María López</td>
+                                                <td>Limpieza</td>
+                                                <td><span class="badge bg-success">Confirmada</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>10:30</td>
+                                                <td>Carlos Pérez</td>
+                                                <td>Consulta</td>
+                                                <td><span class="badge bg-warning">Pendiente</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>12:00</td>
+                                                <td>Ana Gómez</td>
+                                                <td>Endodoncia</td>
+                                                <td><span class="badge bg-danger">Retrasada</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <div class="card p-3 mb-3">
+                                    <h6>Actividad reciente</h6>
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Paciente Juan R. registrado</li>
+                                        <li class="mb-2"><i class="fas fa-calendar-plus text-primary me-2"></i> Cita programada para Laura M.</li>
+                                        <li class="mb-2"><i class="fas fa-file-medical text-warning me-2"></i> Informe de radiografía subido</li>
+                                    </ul>
+                                </div>
+
+                                <div class="card p-3 mb-3">
+                                    <h6>Resumen</h6>
+                                    <p class="mb-1">Pacientes activos: <strong>1,248</strong></p>
+                                    <p class="mb-1">Citas esta semana: <strong>132</strong></p>
+                                    <p class="mb-0">Ingresos estimados: <strong>$8,430</strong></p>
+                                </div>
+
+                                <div class="card p-3">
+                                    <h6>Atajos</h6>
+                                    <div class="d-grid gap-2">
+                                        <a href="clientes.html" class="btn btn-outline-primary btn-sm">Registrar paciente</a>
+                                        <a href="servicios.html" class="btn btn-outline-secondary btn-sm">Ver servicios</a>
+                                        <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#manageUsersModal">Gestionar usuarios</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer (reuse site footer style) -->
+        <footer class="container-fluid mt-5">
+                <div class="container" id="contenidoFoot">
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        <div class="col">
+          <div class="text-center mb-3">
+            <img src="Imagenes/diente.png" class="footer-icon" alt="Logo">            
+          </div>
+          <h3>CLINICA CUSPIDE</h3>
+          <p>Tu clínica de confianza. Cuidado dental avanzado y personalizado para toda la familia</p>
+        </div>
+        <div class="col">
+          <h3>NAVEGACION</h3>
+          <p><a href="clientes.html" class="footer-link">Clientes</a></p>
+          <p><a href="servicios.html" class="footer-link">Servicios</a></p>
+        </div>
+        <div class="col">
+          <h3>ESPECIALIDADES</h3>
+          <p>Implantes dentales</p>
+          <p>Ortodoncia invisible</p>
+          <p>Estética dental</p>
+          <p>Odontología general</p>
+        </div>
+        <div class="col">
+          <h3>CONTACTANOS</h3>
+          <p>Av. de las Américas #204</p>
+          <p>(591) 4-6412345</p>
+          <p><a href="mailto:edwinmiguelzambranasiles.com" class="footer-link">info@cuspide.com</a></p>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <p class="text-center">@2025 Clínica CUSPIDE - Todos los derechos reservados</p>
+    </div>
+        </footer>
+
+        <!-- Libraries -->
+        <!-- Login modal -->
+        <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="loginModalLabel">Iniciar sesión</h5>
+                    </div>
+                    <form id="loginForm">
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="loginUser" class="form-label">Usuario</label>
+                                <input type="text" class="form-control" id="loginUser" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="loginPass" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="loginPass" required>
+                            </div>
+                            <div id="loginAlert" class="alert alert-danger d-none" role="alert"></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Ingresar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Offcanvas sidebar for mobile -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="sidebarOffcanvasLabel">Administración</h5>
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="gestion_de_usuarios.html" data-bs-dismiss="offcanvas" id="offNavManageUsers"><i class="fas fa-users me-2"></i>Gestión usuarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-dismiss="offcanvas" id="offNavManageConsults"><i class="fas fa-calendar-alt me-2"></i>Gestión consultas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gestion_de_pacientes.html" data-bs-dismiss="offcanvas" id="offNavManagePatients"><i class="fas fa-user-injured me-2"></i>Gestión pacientes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-dismiss="offcanvas" id="offNavManageDocs"><i class="fas fa-tooth me-2"></i>Gestión odontólogos</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- New user modal -->
+        <div class="modal fade" id="newUserModal" tabindex="-1" aria-labelledby="newUserModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="newUserModalLabel">Crear nuevo usuario</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="newUserForm">
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="newUserName" class="form-label">Nombre de usuario</label>
+                                <input type="text" class="form-control" id="newUserName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="newUserPass" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="newUserPass" required>
+                            </div>
+                            <div id="newUserAlert" class="alert alert-danger d-none" role="alert"></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Crear usuario</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+                <!-- Manage users modal -->
+                <div class="modal fade" id="manageUsersModal" tabindex="-1" aria-labelledby="manageUsersModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="manageUsersModalLabel">Gestionar usuarios</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p class="small text-muted">Lista de usuarios guardados en el navegador (localStorage).</p>
+                                <div id="manageUsersAlert" class="alert alert-danger d-none" role="alert"></div>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-hover mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Usuario</th>
+                                                <th class="text-center">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="usersTbody">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="dashboard.js"></script>
+    </body>
+</html>
